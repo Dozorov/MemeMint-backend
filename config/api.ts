@@ -6,8 +6,8 @@ export const API_CONFIG = {
 };
 
 // Environment check
-export const isDevelopment = __DEV__;
-export const isProduction = !__DEV__;
+export const isDevelopment = process.env.NODE_ENV === 'development' || process.env.NODE_ENV !== 'production';
+export const isProduction = process.env.NODE_ENV === 'production';
 
 // Log API configuration in development
 if (isDevelopment) {

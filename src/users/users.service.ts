@@ -34,9 +34,9 @@ export class UsersService {
   }
 
 
-  async updateBalance(userId: string, newBalance: number): Promise<User> {
+  async updateWalletId(userId: string, walletId: string): Promise<User> {
     const user = await this.findById(userId);
-    user.balance = newBalance;
+    user.walletId = walletId;
     return await this.userRepository.save(user);
   }
 
@@ -44,6 +44,7 @@ export class UsersService {
     username?: string;
     profilePicture?: string;
     walletAddress?: string;
+    walletId?: string;
   }): Promise<User> {
     const user = await this.findByPrivyUserId(privyUserId);
     if (!user) {
@@ -53,6 +54,7 @@ export class UsersService {
     if (updateData.username) user.username = updateData.username;
     if (updateData.profilePicture) user.profilePicture = updateData.profilePicture;
     if (updateData.walletAddress) user.walletAddress = updateData.walletAddress;
+    if (updateData.walletId) user.walletId = updateData.walletId;
 
     return await this.userRepository.save(user);
   }
@@ -63,8 +65,9 @@ export class UsersService {
     username: string;
     profilePicture?: string;
     walletAddress?: string;
+    walletId?: string;
   }): Promise<User> {
-    const { privyUserId, email, username, profilePicture, walletAddress } = privyUserData;
+    const { privyUserId, email, username, profilePicture, walletAddress, walletId } = privyUserData;
 
     // Check if user with Privy ID already exists
     const existingPrivyUser = await this.userRepository.findOne({
@@ -99,6 +102,7 @@ export class UsersService {
       privyUserId,
       profilePicture,
       walletAddress,
+      walletId,
       isEmailVerified: true, // Privy handles email verification
     });
 

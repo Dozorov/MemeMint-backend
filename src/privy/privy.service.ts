@@ -46,6 +46,43 @@ export class PrivyService {
   }
 
   /**
+   * Get wallet balance from Privy API
+   */
+  async getWalletBalance(walletId: string, asset: string = 'sol', chain: string = 'solana'): Promise<{ balance: number; usdValue: number }> {
+    try {
+      const response = await fetch(`https://api.privy.io/v1/wallets/${walletId}/balance?asset=${asset}&chain=${chain}&include_currency=usd`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Basic ${Buffer.from(`${process.env.PRIVY_APP_ID}:${this.privySecret}`).toString('base64')}`,
+          'privy-app-id': process.env.PRIVY_APP_ID || '',
+        },
+      });
+
+      if (!response.ok) {
+        this.logger.error(`Failed to fetch balance for wallet ${walletId}: ${response.status} ${response.statusText}`);
+        return { balance: 0, usdValue: 0 };
+      }
+
+      const data = await response.json();
+      
+      if (data.balances && data.balances.length > 0) {
+        const balance = data.balances[0];
+        const solBalance = parseFloat(balance.display_values?.sol || '0');
+        const usdValue = parseFloat(balance.display_values?.usd || '0');
+        
+        this.logger.log(`Balance for wallet ${walletId}: ${solBalance} SOL ($${usdValue})`);
+        
+        return { balance: solBalance, usdValue };
+      }
+
+      return { balance: 0, usdValue: 0 };
+    } catch (error) {
+      this.logger.error(`Error getting balance for wallet ${walletId}:`, error);
+      return { balance: 0, usdValue: 0 };
+    }
+  }
+
+  /**
    * Get Solana balance for a wallet address
    */
   async getSolanaBalance(walletAddress: string): Promise<{ sol: number; pnl: number; pnlPercentage: number }> {

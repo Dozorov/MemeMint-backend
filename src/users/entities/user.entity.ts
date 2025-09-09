@@ -21,8 +21,8 @@ export class User {
   @Column({ nullable: true })
   walletAddress?: string;
 
-  @Column({ type: 'decimal', precision: 18, scale: 8, default: 0 })
-  balance: number;
+  @Column({ nullable: true })
+  walletId?: string;
 
   @Column({ default: true })
   isActive: boolean;
