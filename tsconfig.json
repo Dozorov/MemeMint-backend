@@ -18,9 +18,12 @@
     "forceConsistentCasingInFileNames": false,
     "noFallthroughCasesInSwitch": false,
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": [
+        "src/*"
+      ]
     }
   },
+<<<<<<< HEAD
   "include": [
     "src/**/*"
   ],
@@ -32,4 +35,7 @@
     "services/**/*",
     "types/**/*"
   ]
+=======
+  "extends": "expo/tsconfig.base"
+>>>>>>> f7a9771171ce7e2252e65af7e88e5d40f502cb16
 }
